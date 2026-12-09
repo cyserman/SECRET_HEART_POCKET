@@ -110,7 +110,7 @@ export const MarketView = ({ marketStories, onPurchase, onBackToLibrary }: Marke
         </div>
 
         <div>
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Bedtime Stories</h3>
+          <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 text-shadow-soft">Bedtime Stories</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {marketStories.slice(0, 4).map(s => (
               <MarketStoryCard 
@@ -127,7 +127,7 @@ export const MarketView = ({ marketStories, onPurchase, onBackToLibrary }: Marke
         </div>
 
         <div>
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Dad's Messages</h3>
+          <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 text-shadow-soft">Dad's Messages</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {marketStories.map(s => (
               <MarketStoryCard 

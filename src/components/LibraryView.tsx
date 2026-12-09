@@ -36,7 +36,7 @@ export const LibraryView = ({
   return (
     <div className="space-y-6 pb-24">
       {/* Kids Future Fund Banner */}
-      <div className="glass-warm p-4 rounded-2xl flex items-center justify-between border border-ember-400/30">
+      <div className="glass-warm p-5 rounded-cozy flex items-center justify-between border border-ember-400/30 shadow-cozy hover:shadow-cozy-lg transition-all">
         <div className="flex items-center gap-3">
           <Rocket size={20} className="text-ember-300" />
           <span className="text-sm font-semibold text-slate-200">Kids Future Fund</span>
@@ -53,10 +53,10 @@ export const LibraryView = ({
           <button
             key={category}
             onClick={() => setActiveCategory(category)}
-            className={`px-5 py-2.5 rounded-full font-semibold text-sm whitespace-nowrap transition-all active:scale-95 ${
+            className={`px-6 py-3 rounded-full font-semibold text-sm whitespace-nowrap transition-all active:scale-95 ${
               activeCategory === category
-                ? 'bg-ember-400 text-white shadow-lg shadow-ember-500/30'
-                : 'glass-warm text-slate-300 hover:text-white border border-white/10'
+                ? 'bg-gradient-to-r from-ember-400 to-ember-500 text-white shadow-glow-ember border border-ember-300/30'
+                : 'glass-light text-slate-300 hover:text-white hover:border-ember-400/30 border border-white/10'
             }`}
           >
             {category}
@@ -88,10 +88,10 @@ export const LibraryView = ({
       {/* Hero Story Card (if exists) */}
       {heroStory && (
         <div>
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Active Journey</h3>
+          <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 text-shadow-soft">Active Journey</h3>
           <div 
             onClick={() => onReadStory(heroStory)}
-            className="card-dark rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/20 transition-all cursor-pointer group relative h-64"
+            className="card-dark rounded-bedtime overflow-hidden hover:-translate-y-2 hover:shadow-2xl hover:shadow-ember-500/25 transition-all duration-500 cursor-pointer group relative h-64 animate-fade-in"
           >
             <img 
               src={heroStory.pages[0]?.images?.[0]?.url || DEFAULT_IMAGES[0]} 
@@ -99,7 +99,7 @@ export const LibraryView = ({
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
               alt={heroStory.title}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
+            <div className="absolute inset-0 overlay-gradient-bottom" />
             
             {/* Category Badge */}
             <div className="absolute top-3 left-3 bg-ember-500/90 backdrop-blur-sm text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-md tracking-wider shadow-lg border border-ember-300/30">
@@ -113,7 +113,7 @@ export const LibraryView = ({
             
             {/* Story Info */}
             <div className="absolute bottom-0 left-0 right-0 p-6">
-              <h3 className="text-white text-2xl font-bold mb-2 leading-tight">{heroStory.title}</h3>
+              <h3 className="text-white text-2xl font-bold mb-2 leading-tight text-shadow-soft text-shadow-soft">{heroStory.title}</h3>
               {heroStory.tagline && (
                 <p className="text-slate-300 text-sm mb-3">{heroStory.tagline}</p>
               )}
@@ -129,7 +129,7 @@ export const LibraryView = ({
       )}
 
       {!hasStories && (
-        <div className="glass-dark rounded-2xl p-8 relative overflow-hidden border border-slate-700">
+        <div className="glass-dark rounded-story p-10 relative overflow-hidden border border-white/10 shadow-cozy-lg">
           <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-pink-500/10" />
           <div className="relative space-y-6">
             <div className="text-center space-y-3">
@@ -146,13 +146,13 @@ export const LibraryView = ({
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <button 
                 onClick={onCreateStory} 
-                className="px-6 py-3 rounded-full bg-gradient-to-r from-ember-400 to-ember-500 text-white font-bold shadow-lg shadow-ember-500/30 hover:-translate-y-0.5 active:scale-95 hover:shadow-xl transition-all"
+                className="btn-ember text-base hover:shadow-glow-ember active:scale-95 transition-all duration-300"
               >
                 Create Your First Story
               </button>
               <button 
                 onClick={onBrowseMarket} 
-                className="px-6 py-3 rounded-full glass-warm text-slate-200 font-bold border border-white/15 hover:border-ember-400/30 hover:-translate-y-0.5 active:scale-95 hover:shadow-xl transition-all"
+                className="btn-ghost hover:border-ember-400/40 hover:shadow-cozy transition-all duration-300"
               >
                 Browse the Market
               </button>
@@ -165,7 +165,7 @@ export const LibraryView = ({
       {hasStories && allStories.length > 0 && (
         <div className="space-y-6">
           <div>
-            <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">New in Your Circles</h3>
+            <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 text-shadow-soft">New in Your Circles</h3>
             <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
               {allStories.slice(0, 6).map(s => (
                 <StoryCard key={s.id} story={s} onRead={onReadStory} onEdit={onEditStory} compact />
@@ -175,7 +175,7 @@ export const LibraryView = ({
 
           {activeCategory === 'Featured' && (
             <div>
-              <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Bedtime Stories</h3>
+              <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 text-shadow-soft">Bedtime Stories</h3>
               <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
                 {allStories.slice(0, 6).map(s => (
                   <StoryCard key={`bedtime-${s.id}`} story={s} onRead={onReadStory} onEdit={onEditStory} compact />
@@ -189,7 +189,7 @@ export const LibraryView = ({
       {/* Main Story Grid */}
       {hasStories && (
         <div>
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">All Stories</h3>
+          <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 text-shadow-soft">All Stories</h3>
           <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
             {allStories.map(s => (
               <StoryCard key={s.id} story={s} onRead={onReadStory} onEdit={onEditStory} />
@@ -211,9 +211,9 @@ interface StoryCardProps {
 
 const StoryCard = ({ story, onRead, onEdit, compact }: StoryCardProps) => (
   <div 
-    className={`card-dark rounded-3xl overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-orange-500/20 transition-all cursor-pointer group ${
-      compact ? 'min-w-[160px] flex-shrink-0' : ''
-    }`}
+    className={`card-dark rounded-story overflow-hidden hover:-translate-y-2 hover:shadow-2xl hover:shadow-ember-500/25 transition-all duration-500 cursor-pointer group ${
+    compact ? 'min-w-[180px] flex-shrink-0' : ''
+  }`}
   >
     {/* Card Image */}
     <div 
@@ -228,13 +228,13 @@ const StoryCard = ({ story, onRead, onEdit, compact }: StoryCardProps) => (
       />
       
       {/* Memory Count Badge - Top Right */}
-      <div className="absolute top-2 right-2 bg-slate-900/90 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 border border-slate-700">
+      <div className="badge-status absolute top-2 right-2">
         ○ {story.pages?.length || 1}
       </div>
       
       {/* Category Badge - Top Left */}
       <div className="absolute top-2 left-2">
-        <div className="bg-ember-500/90 backdrop-blur-sm text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-md tracking-wider shadow-lg border border-ember-300/30">
+        <div className="badge-category">
           {story.category || 'FAMILY'}
         </div>
       </div>

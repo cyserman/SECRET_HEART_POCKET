@@ -39,7 +39,10 @@ service firebase.storage {
     // Legacy path support (for existing images)
     // TODO: Migrate these to new structure
     match /users/{userId}/stories/{storyId}/{imageName} {
-      allow read: if isAuthenticated();
+      // Owner only. Family devices load pictures through the saved download links,
+      // which keep working; this stops other signed-in (including anonymous) users
+      // from browsing someone else's story pictures.
+      allow read: if isOwner(userId);
       allow write: if isOwner(userId);
       allow delete: if isOwner(userId);
     }
