@@ -46,7 +46,7 @@ npm run preview
 
 This project is ready for Vercel deployment! See the detailed guide:
 
-**[📖 Vercel Deployment Guide](./VERCEL_DEPLOYMENT_GUIDE.md)**
+**[📖 Vercel Deployment Guide](./docs/VERCEL_DEPLOYMENT_GUIDE.md)**
 
 Quick deploy:
 1. Push your code to GitHub

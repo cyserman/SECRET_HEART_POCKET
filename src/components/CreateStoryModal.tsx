@@ -44,9 +44,9 @@ export const CreateStoryModal = ({ onClose, onCreate }: CreateStoryModalProps) =
 
   return (
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-night-950/90 backdrop-blur-sm">
-      <div className="w-full max-w-md glass-warm rounded-3xl shadow-2xl border border-white/15 overflow-hidden">
+      <div className="w-full max-w-md glass-warm rounded-bedtime shadow-2xl border border-white/20 overflow-hidden shadow-glow-ember">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-white/10 glass-warm">
+        <div className="flex items-center justify-between p-6 border-b border-white/15 glass-light">
           <div>
             <h2 className="text-2xl font-bold text-ember-400">Create Story</h2>
             <p className="text-xs text-slate-400 mt-1">
@@ -76,7 +76,7 @@ export const CreateStoryModal = ({ onClose, onCreate }: CreateStoryModalProps) =
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., The Magical Treehouse"
-                  className="w-full px-4 py-3 glass-warm text-white rounded-xl border-2 border-white/15 focus:border-ember-400 focus:outline-none transition-colors placeholder:text-slate-400"
+                  className="input-cozy"
                   autoFocus
                 />
               </div>
@@ -89,7 +89,7 @@ export const CreateStoryModal = ({ onClose, onCreate }: CreateStoryModalProps) =
                   value={tagline}
                   onChange={(e) => setTagline(e.target.value)}
                   placeholder="A short & sweet adventure"
-                  className="w-full px-4 py-3 glass-warm text-white rounded-xl border-2 border-white/15 focus:border-ember-400 focus:outline-none transition-colors placeholder:text-slate-400"
+                  className="input-cozy"
                 />
               </div>
 

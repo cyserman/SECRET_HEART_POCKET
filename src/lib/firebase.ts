@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { initializeApp, FirebaseApp } from 'firebase/app';
 import { getAuth, Auth } from 'firebase/auth';
-import { getFirestore, Firestore } from 'firebase/firestore';
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, Firestore } from 'firebase/firestore';
 import { getStorage, FirebaseStorage } from 'firebase/storage';
 
 // Firebase configuration will be provided at runtime via global variables
@@ -64,7 +64,15 @@ export const initializeFirebase = () => {
 
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
-  db = getFirestore(app);
+  // Keep stories that were opened once available offline (IndexedDB cache).
+  try {
+    db = initializeFirestore(app, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+    });
+  } catch (e) {
+    console.warn('Offline cache unavailable, using default Firestore:', e);
+    db = getFirestore(app);
+  }
   storage = getStorage(app);
 
   return { app, auth, db, storage };

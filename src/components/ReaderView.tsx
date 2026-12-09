@@ -58,7 +58,7 @@ export const ReaderView = ({ story, onBack }: ReaderViewProps) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-night-950 z-[100] overflow-hidden flex items-center justify-center">
+    <div className="fixed inset-0 bg-night-950 z-[100] overflow-hidden flex items-center justify-center bedtime-mode bedtime-mode">
       {/* Background - Dimmed for bedtime */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-br from-night-950 via-night-900 to-night-950 opacity-95" />
@@ -69,7 +69,7 @@ export const ReaderView = ({ story, onBack }: ReaderViewProps) => {
       <div className="absolute top-6 left-6 right-6 flex items-center justify-between z-10">
         <button 
           onClick={onBack} 
-          className="w-12 h-12 glass-warm rounded-full flex items-center justify-center text-white border border-white/15 hover:bg-white/10 active:scale-95 transition-all"
+          className="w-14 h-14 glass-light rounded-full flex items-center justify-center text-white border border-white/20 hover:bg-white/15 active:scale-95 transition-all shadow-cozy"
         >
           <X size={24}/>
         </button>
@@ -78,7 +78,7 @@ export const ReaderView = ({ story, onBack }: ReaderViewProps) => {
 
       {/* Story Card */}
       <div className="relative max-w-md w-full mx-auto px-6">
-        <div className="glass-warm rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+        <div className="glass-warm rounded-bedtime overflow-hidden shadow-2xl border border-white/20 shadow-glow-ember">
           {/* Story Image */}
           <div className="relative h-96">
             <img 
@@ -98,8 +98,8 @@ export const ReaderView = ({ story, onBack }: ReaderViewProps) => {
 
             {/* Story Title & Subtitle */}
             <div className="absolute bottom-6 left-6 right-6 text-center space-y-3">
-              <h2 className="text-white text-2xl font-bold mb-2">{story.title}</h2>
-              <p className="text-slate-300 text-sm">{story.tagline || story.pages[idx]?.text?.substring(0, 60) || 'Slide on rings of Saturn.'}</p>
+              <h2 className="text-white text-3xl font-bold mb-2 text-shadow-strong leading-tight">{story.title}</h2>
+              <p className="text-slate-200 text-base text-shadow-soft">{story.tagline || story.pages[idx]?.text?.substring(0, 60) || 'Slide on rings of Saturn.'}</p>
               
               {/* Progress Bar */}
               <div className="space-y-1">
@@ -122,14 +122,14 @@ export const ReaderView = ({ story, onBack }: ReaderViewProps) => {
             <button 
               onClick={handlePrevious}
               disabled={imgs.length <= 1}
-              className="w-12 h-12 glass-warm rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed border border-white/10"
+              className="w-14 h-14 glass-light rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/15 active:scale-95 transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed border border-white/15 shadow-cozy"
             >
               <SkipBack size={20} fill="currentColor" />
             </button>
             
             <button 
               onClick={() => setPlaying(!playing)} 
-              className="w-20 h-20 bg-gradient-to-br from-ember-400 to-ember-500 rounded-full flex items-center justify-center text-white shadow-xl shadow-ember-500/40 hover:shadow-2xl hover:scale-105 active:scale-95 transition-all border border-ember-300/30"
+              className="w-24 h-24 bg-gradient-to-br from-ember-400 to-ember-500 rounded-full flex items-center justify-center text-white shadow-glow-ember hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border border-ember-300/40"
             >
               {playing ? (
                 <Pause size={32} fill="currentColor" />
@@ -141,7 +141,7 @@ export const ReaderView = ({ story, onBack }: ReaderViewProps) => {
             <button 
               onClick={handleNext}
               disabled={imgs.length <= 1}
-              className="w-12 h-12 glass-warm rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 active:scale-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed border border-white/10"
+              className="w-14 h-14 glass-light rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/15 active:scale-95 transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed border border-white/15 shadow-cozy"
             >
               <SkipForward size={20} fill="currentColor" />
             </button>
